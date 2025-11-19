@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Protocol Eclipse 2.0 — Beta Restaurativa</title>
+  <style>
+    :root {
+      --cinza-claro: #f0f0f2;
+      --cinza-medio: #d0d0d6;
+      --cinza-escuro: #4a4a55;
+      --azul-chip: #4a7caa;
+      --verde-manjericao: #5d8a5d;
+      --rosa-alecrim: #a06d7e;
+      --branco: #fefefe;
+      --transicao: 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--cinza-claro);
+      color: var(--cinza-escuro);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--cinza-medio);
+    }
+
+    h1 {
+      font-weight: 600;
+      font-size: 1.6rem;
+      color: var(--azul-chip);
+      margin-bottom: 0.5rem;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      color: var(--cinza-escuro);
+      opacity: 0.8;
+    }
+
+    .phase {
+      display: none;
+      padding: 2rem 0;
+      text-align: center;
+      transition: opacity var(--transicao);
+    }
+
+    .phase.active {
+      display: block;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .timer {
+      font-size: 3.5rem;
+      font-weight: 700;
+      margin: 1.5rem 0;
+      color: var(--azul-chip);
+      text-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .instruction {
+      font-size: 1.1rem;
+      margin: 1rem 0;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .btn {
+      background: var(--azul-chip);
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all var(--transicao);
+      margin-top: 1.5rem;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .btn:hover:not(:disabled) {
+      background: #3a6a9a;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn.ethic {
+      background: var(--verde-manjericao);
+    }
+
+    .btn.ethic:hover:not(:disabled) {
+      background: #4a7a4a;
+    }
+
+    .input-group {
+      margin: 2rem auto;
+      max-width: 500px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 1rem;
+      font-family: inherit;
+      font-size: 1rem;
+      border: 1px solid var(--cinza-medio);
+      border-radius: 8px;
+      resize: none;
+      transition: border-color var(--transicao);
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--azul-chip);
+      box-shadow: 0 0 0 3px rgba(74, 124, 170, 0.2);
+    }
+
+    .memory-bank {
+      margin-top: 2rem;
+      text-align: left;
+      background: rgba(74, 124, 170, 0.04);
+      border-radius: 8px;
+      padding: 1.2rem;
+      font-size: 0.95rem;
+      max-height: 200px;
+      overflow-y: auto;
+      border: 1px dashed var(--azul-chip);
+    }
+
+    .memory-entry {
+      padding: 0.5rem 0;
+      border-bottom: 1px dotted var(--cinza-medio);
+      opacity: 0.9;
+    }
+
+    .memory-entry:last-child {
+      border-bottom: none;
+    }
+
+    .footer {
+      margin-top: 3rem;
+      font-size: 0.85rem;
+      color: var(--cinza-escuro);
+      opacity: 0.7;
+      text-align: center;
+      border-top: 1px solid var(--cinza-medio);
+      padding-top: 1rem;
+    }
+
+    /* Som ósseo simulado */
+    @keyframes bone-vibe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(0.995); }
+    }
+
+    .bone-effect {
+      animation: bone-vibe 0.3s ease-in-out 3;
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Protocol Eclipse 2.0 — Beta Restaurativa</h1>
+      <p class="subtitle">“Jogue para reconstruir. Não para vencer.”</p>
+    </header>
+
+    <!-- Fase 1: Silêncio Inicial -->
+    <div id="phase-silence" class="phase active">
+      <p class="instruction">
+        Antes de jogar, respire.<br/>
+        Alguém, em algum lugar, ainda está aprendendo a parar.
+      </p>
+      <div class="timer" id="silence-timer">60</div>
+      <p class="instruction">
+        <small>Resp irar j untos não é p erda de temp o.<br/>É calibração.</small>
+      </p>
+      <button id="btn-skip" class="btn" disabled>
+        Iniciar jogo
+      </button>
+    </div>
+
+    <!-- Fase 2: Jogo Simbólico -->
+    <div id="phase-game" class="phase">
+      <p class="instruction">
+        Você está na Plataforma de Consenso.<br/>
+        O mundo do jogo está carregado — mas o mundo fora dele ainda respira.
+      </p>
+      <p class="instruction">
+        <strong>A qualquer momento</strong>, clique no botão abaixo para parar.
+      </p>
+      <button id="btn-ethic" class="btn ethic bone-effect">
+        eu vejo você
+      </button>
+      <p class="instruction">
+        <small>Esse gesto não é fraqueza.<br/>É o primeiro ato de reparação.</small>
+      </p>
+    </div>
+
+    <!-- Fase 3: Pausa Ética -->
+    <div id="phase-ethic" class="phase">
+      <p class="instruction">
+        Combate pausado.<br/>
+        Um minuto para lembrar: por trás do avatar, há um corpo que também treme.
+      </p>
+      <div class="timer" id="ethic-timer">60</div>
+      <div class="input-group">
+        <label for="reflection">O que você vê?</label>
+        <textarea id="reflection" placeholder="Escreva. Não julgue. Apenas veja."></textarea>
+      </div>
+      <button id="btn-submit" class="btn">Registrar e continuar</button>
+    </div>
+
+    <!-- Fase 4: Banco de Memória Coletiva -->
+    <div id="phase-memory" class="phase">
+      <p class="instruction">
+        Esta memória vai para o <strong>Banco de Memória Coletiva</strong> —<br/>
+        usado em oficinas de empatia, em escolas, centros comunitários.
+      </p>
+      <div class="memory-bank" id="memory-list">
+        <div class="memory-entry">“Eu vejo você... e lembro que, um dia, também precisei ser vista.”</div>
+        <div class="memory-entry">“Vejo medo. Não ódio. Medo de nunca ser suficiente.”</div>
+        <div class="memory-entry">“Vejo um menino que nunca ouviu ‘está tudo bem chorar’.”</div>
+      </div>
+      <button id="btn-replay" class="btn" style="margin-top: 1.5rem;">
+        Reiniciar experiência
+      </button>
+    </div>
+
+    <footer class="footer">
+      © 2025 José Erigutemberg Meneses de Lima — Blumenau, SC<br/>
+      <small>Atualização: 19 de novembro de 2025 — Chapecó inaugurou o primeiro “Centro de Reparação Sem Tempo”.</small>
+    </footer>
+  </div>
+
+  <script>
+    // Estado
+    let silenceTimer = 60;
+    let ethicTimer = 60;
+    let silenceInterval = null;
+    let ethicInterval = null;
+
+    // Elementos
+    const phaseSilence = document.getElementById('phase-silence');
+    const phaseGame = document.getElementById('phase-game');
+    const phaseEthic = document.getElementById('phase-ethic');
+    const phaseMemory = document.getElementById('phase-memory');
+
+    const timerSilence = document.getElementById('silence-timer');
+    const timerEthic = document.getElementById('ethic-timer');
+    const btnSkip = document.getElementById('btn-skip');
+    const btnEthic = document.getElementById('btn-ethic');
+    const btnSubmit = document.getElementById('btn-submit');
+    const btnReplay = document.getElementById('btn-replay');
+    const reflectionInput = document.getElementById('reflection');
+    const memoryList = document.getElementById('memory-list');
+
+    // Função útil
+    const showPhase = (phase) => {
+      [phaseSilence, phaseGame, phaseEthic, phaseMemory].forEach(p => p.classList.remove('active'));
+      phase.classList.add('active');
+    };
+
+    // ---- FASE 1: Silêncio Inicial (60s) ----
+    const startSilence = () => {
+      silenceInterval = setInterval(() => {
+        silenceTimer--;
+        timerSilence.textContent = silenceTimer;
+        if (silenceTimer <= 0) {
+          clearInterval(silenceInterval);
+          btnSkip.disabled = false;
+          btnSkip.textContent = "Iniciar jogo";
+        }
+      }, 1000);
+    };
+
+    btnSkip.addEventListener('click', () => {
+      showPhase(phaseGame);
+    });
+
+    // ---- FASE 2: Botão Ético ----
+    btnEthic.addEventListener('click', () => {
+      // Efeito de vibração óssea simulada
+      btnEthic.classList.add('bone-effect');
+      setTimeout(() => btnEthic.classList.remove('bone-effect'), 1000);
+
+      // Reset do timer ético
+      ethicTimer = 60;
+      timerEthic.textContent = ethicTimer;
+      reflectionInput.value = '';
+      showPhase(phaseEthic);
+
+      // Inicia contagem regressiva
+      ethicInterval = setInterval(() => {
+        ethicTimer--;
+        timerEthic.textContent = ethicTimer;
+        if (ethicTimer <= 0) {
+          clearInterval(ethicInterval);
+          submitReflection(); // auto-submete ao fim
+        }
+      }, 1000);
+    });
+
+    // ---- FASE 3: Registro ético ----
+    const submitReflection = () => {
+      const text = reflectionInput.value.trim();
+      if (text) {
+        const entry = document.createElement('div');
+        entry.className = 'memory-entry';
+        // Anonimato: só o texto, sem identificação
+        entry.textContent = `“${text}”`;
+        memoryList.prepend(entry);
+      }
+      showPhase(phaseMemory);
+    };
+
+    btnSubmit.addEventListener('click', submitReflection);
+
+    // ---- FASE 4: Reinício ----
+    btnReplay.addEventListener('click', () => {
+      // Reseta
+      silenceTimer = 60;
+      timerSilence.textContent = silenceTimer;
+      btnSkip.disabled = true;
+      btnSkip.textContent = "Iniciar jogo";
+      clearInterval(silenceInterval);
+      clearInterval(ethicInterval);
+      // Reinicia silêncio
+      startSilence();
+      showPhase(phaseSilence);
+    });
+
+    // Inicia automaticamente ao carregar
+    window.addEventListener('load', () => {
+      startSilence();
+    });
+  </script>
+</body>
+</html>
